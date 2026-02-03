@@ -1,0 +1,15 @@
+[project]
+name = "imgclass"
+version = "0.1.0"
+description = "Image Classifier"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.128.0",
+    "pillow>=12.1.0",
+    "python-multipart>=0.0.22",
+    "torch>=2.10.0",
+    "torchaudio>=2.10.0",
+    "torchvision>=0.25.0",
+    "transformers>=5.0.0",
+]
