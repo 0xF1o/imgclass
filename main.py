@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from PIL import Image
 import torch
 from transformers import CLIPProcessor, CLIPModel
+import uvicorn
 
 class Prediction(BaseModel):
     label: str 
@@ -35,6 +36,7 @@ else:
     device = "cpu"
 
 MODEL_ID = "openai/clip-vit-base-patch16"
+
 
 print(f"Loading model {MODEL_ID} to {device}...")
 model = CLIPModel.from_pretrained(MODEL_ID).to(device) # pyright: ignore[reportArgumentType]
@@ -85,8 +87,6 @@ async def classify_image(
     labels: str = Form(..., description="Comma-separated labels, e.g., cat,dog,car")
 ):
     start_time = time.time()
-    print(labels)
-    print(type(labels))
 
     # 1. Validate Input
     if not file.content_type or not file.content_type.startswith("image/"):
@@ -132,4 +132,5 @@ async def classify_image(
         # Log error here in a real app
         raise HTTPException(status_code=500, detail=f"Internal Server Error: {str(e)}")
 
-# To run: uv run fastapi dev main.py
+if __name__ == '__main__':
+    uvicorn.run(app)
